@@ -48,7 +48,7 @@
     text-rendering:optimizeLegibility;
     letter-spacing:-.012em;
   }
-  .app{max-width:430px;margin:0 auto;padding:0 18px calc(126px + env(safe-area-inset-bottom));}
+  .app{max-width:430px;margin:0 auto;padding:0 18px calc(120px + env(safe-area-inset-bottom));}
 
   /* ---------- sticky header ---------- */
   .headerwrap{
@@ -75,19 +75,17 @@
 
   /* ---------- room switcher (top) ---------- */
   .roomtabs{
-    display:flex;gap:6px;overflow-x:auto;padding:0 2px 12px;
-    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 2px 12px;
   }
-  .roomtabs::-webkit-scrollbar{display:none}
   .rt{
-    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:0;
     border:1px solid var(--line2);background:rgba(255,253,248,.92);
-    color:#8B7F72;border-radius:999px;padding:8px 12px;
-    font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.02em;
+    color:#8B7F72;border-radius:999px;padding:8px 2px;
+    font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.03em;
     cursor:pointer;white-space:nowrap;
     transition:color .2s, background .2s, box-shadow .2s, transform .12s;
   }
-  .rt .rt-emoji{font-size:13px;line-height:1}
+  .rt .rt-emoji{font-size:12px;line-height:1}
   .rt.on{
     color:#fff;border-color:transparent;
     background:linear-gradient(160deg,#D2AEF0,#A171CD);
@@ -95,14 +93,73 @@
   }
   .rt:active{transform:scale(.97)}
   @media (max-width:362px){
-    .roomtabs{gap:4px}
-    .rt{padding:7px 8px;font-size:10.5px;gap:3px}
-    .rt .rt-emoji{font-size:11.5px}
+    .roomtabs{gap:3px}
+    .rt{padding:8px 1px;font-size:10.5px;gap:3px;letter-spacing:-.04em}
+    .rt .rt-emoji{font-size:11px}
+  }
+  @media (max-width:340px){
+    .rt .rt-emoji{display:none}
   }
 
   /* ---------- rooms ---------- */
   .room{display:block;padding-top:2px}
   .room[hidden]{display:none}
+
+  /* ---------- overview (2x2) ---------- */
+  .ov-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 2px 12px}
+  .ov-head h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.04em}
+  .ov-head p{margin:3px 0 0;font-size:11.5px;font-weight:650;color:var(--muted);letter-spacing:-.02em}
+  .ov-live{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    font-size:10.5px;font-weight:800;color:#4C8B5B;background:#EFF9F0;
+    border-radius:999px;padding:4px 9px;margin-bottom:1px;
+  }
+  .ov-live .live-dot{width:6px;height:6px}
+  .ov-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .ovcard{
+    -webkit-appearance:none;appearance:none;
+    display:flex;flex-direction:column;text-align:left;
+    font-family:inherit;color:inherit;cursor:pointer;padding:0;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+    box-shadow:var(--shadow);transition:transform .14s ease, box-shadow .2s ease;
+  }
+  .ovcard:active{transform:scale(.975)}
+  .ovcard:focus-visible{outline:2px solid var(--lilac-deep);outline-offset:2px}
+  .ovthumb{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#F4EADA}
+  .ovthumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .ovbadge,.ovtimer{
+    position:absolute;display:inline-flex;align-items:center;gap:4px;
+    padding:3px 7px;border-radius:999px;
+    background:rgba(255,253,248,.88);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    font-size:9.5px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 3px 9px rgba(90,66,40,.14);
+    font-variant-numeric:tabular-nums;
+  }
+  .ovbadge{left:7px;bottom:7px;color:#4C8B5B}
+  .ovbadge .live-dot{width:5px;height:5px}
+  .ovtimer{top:7px;right:7px;color:var(--lilac-ink);background:rgba(252,247,255,.92)}
+  .ovtimer .live-dot{width:5px;height:5px;background:var(--lilac-deep)}
+  .ovtimer[hidden]{display:none}
+  .ovbody{display:flex;flex-direction:column;gap:2px;flex:1;padding:9px 11px 11px}
+  .ovname{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800;letter-spacing:-.035em;line-height:1.25}
+  .ovname i{font-style:normal;font-size:14px;line-height:1}
+  .ovline{
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+    overflow:hidden;font-size:10.5px;font-weight:750;color:var(--ink2);
+    letter-spacing:-.02em;line-height:1.4;word-break:keep-all;
+  }
+  .ovline.sub{font-size:10px;font-weight:650;color:var(--muted)}
+  .ovline.run{color:var(--lilac-ink)}
+  .ovline.done{color:var(--green-ink)}
+  @media (max-width:362px){
+    .ov-grid{gap:9px}
+    .ov-head h2{font-size:15.5px}
+    .ovbody{padding:8px 9px 10px}
+    .ovname{font-size:12px}
+    .ovline{font-size:10px}
+    .ovline.sub{font-size:9.4px}
+  }
 
   /* ---------- greeting ---------- */
   .greet{display:flex;gap:10px;align-items:flex-end;margin:4px 0 14px}
@@ -375,7 +432,7 @@
   .empty{margin:12px 0 2px;font-size:12px;font-weight:650;color:#B3A798;text-align:center;line-height:1.6}
   .empty.hide{display:none}
 
-  .foot{margin:28px 2px 0;text-align:center;font-size:11px;color:#B5A99A;font-weight:650;line-height:1.7}
+  .foot{margin:22px 2px 0;text-align:center;font-size:11px;color:#B5A99A;font-weight:650;line-height:1.7}
   .foot b{color:#9C8F80;font-weight:750}
 
   /* ---------- bottom room nav ---------- */
@@ -383,7 +440,7 @@
     position:fixed;left:50%;transform:translateX(-50%);
     bottom:calc(10px + env(safe-area-inset-bottom));
     width:min(398px,calc(100% - 28px));
-    display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+    display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
     padding:7px 6px;border-radius:26px;
     background:rgba(255,253,248,.9);
     -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
@@ -402,6 +459,11 @@
   .nav button.on{color:var(--lilac-ink);background:var(--lilac-soft)}
   .nav button.on .ni{filter:none;opacity:1;transform:translateY(-1px)}
   .nav button:active{transform:scale(.96)}
+  @media (max-width:362px){
+    .nav{padding:6px 4px}
+    .nav button{font-size:9px;gap:2px;padding:6px 0 5px;letter-spacing:-.03em}
+    .nav button .ni{font-size:16px}
+  }
 
   /* ---------- motion ---------- */
   .js .reveal{opacity:0;transform:translateY(10px)}
@@ -425,7 +487,8 @@
     </header>
 
     <nav class="roomtabs" role="tablist" aria-label="공간 전환">
-      <button class="rt on" role="tab" type="button" data-room="hailey" aria-selected="true" aria-controls="room-hailey"><span class="rt-emoji">🧸</span>헤일리룸</button>
+      <button class="rt on" role="tab" type="button" data-room="overview" aria-selected="true" aria-controls="room-overview"><span class="rt-emoji">🏠</span>전체</button>
+      <button class="rt" role="tab" type="button" data-room="hailey" aria-selected="false" aria-controls="room-hailey"><span class="rt-emoji">🧸</span>헤일리룸</button>
       <button class="rt" role="tab" type="button" data-room="living" aria-selected="false" aria-controls="room-living"><span class="rt-emoji">🛋️</span>거실</button>
       <button class="rt" role="tab" type="button" data-room="study" aria-selected="false" aria-controls="room-study"><span class="rt-emoji">📚</span>집무실</button>
       <button class="rt" role="tab" type="button" data-room="work" aria-selected="false" aria-controls="room-work"><span class="rt-emoji">💼</span>사무실</button>
@@ -433,6 +496,66 @@
   </div>
 
   <main id="rooms">
+
+  <!-- ============================ 0. 전체 보기 ============================ -->
+  <section class="room" id="room-overview" data-room="overview" role="tabpanel" aria-label="전체 보기">
+    <div class="ov-head">
+      <div>
+        <h2>네 공간 한눈에</h2>
+        <p>카드를 누르면 그 방으로 들어가요</p>
+      </div>
+      <span class="ov-live"><span class="live-dot"></span>실시간</span>
+    </div>
+
+    <div class="ov-grid">
+      <button class="ovcard reveal" type="button" data-room="hailey" aria-label="헤일리룸 자세히 보기">
+        <span class="ovthumb">
+          <img data-img="hailey" alt="" width="700" height="636">
+          <span class="ovbadge"><span class="live-dot"></span>감시 중</span>
+        </span>
+        <span class="ovbody">
+          <span class="ovname"><i aria-hidden="true">🧸</i>헤일리룸</span>
+          <span class="ovline">취소표 감시 중 · 이번 주 3개</span>
+          <span class="ovline sub" id="ovHailey2">메모 0개 · 마감 D-4</span>
+        </span>
+      </button>
+
+      <button class="ovcard reveal" type="button" data-room="living" aria-label="거실 자세히 보기">
+        <span class="ovthumb">
+          <img data-img="living" alt="" width="700" height="636">
+        </span>
+        <span class="ovbody">
+          <span class="ovname"><i aria-hidden="true">🛋️</i>거실</span>
+          <span class="ovline">서울 5° → 15° · 생신 20년 치</span>
+          <span class="ovline sub" id="ovLiving2">메모 0개 · 공기 좋음</span>
+        </span>
+      </button>
+
+      <button class="ovcard reveal" type="button" data-room="study" aria-label="집무실 자세히 보기">
+        <span class="ovthumb">
+          <img data-img="study" alt="" width="700" height="636">
+          <span class="ovtimer" hidden><span class="live-dot"></span><span class="ovtimer-t">25:00</span></span>
+        </span>
+        <span class="ovbody">
+          <span class="ovname"><i aria-hidden="true">📚</i>집무실</span>
+          <span class="ovline" id="ovStudy1">일정 4개 · 타이머 25:00</span>
+          <span class="ovline sub" id="ovStudy2">메모 0개 · 다음 화 12:00</span>
+        </span>
+      </button>
+
+      <button class="ovcard reveal" type="button" data-room="work" aria-label="사무실 자세히 보기">
+        <span class="ovthumb">
+          <img data-img="work" alt="" width="700" height="636">
+          <span class="ovtimer" hidden><span class="live-dot"></span><span class="ovtimer-t">25:00</span></span>
+        </span>
+        <span class="ovbody">
+          <span class="ovname"><i aria-hidden="true">💼</i>사무실</span>
+          <span class="ovline" id="ovWork1">연결 대기 · 메모 0개</span>
+          <span class="ovline sub" id="ovWork2">업무 타이머 25:00</span>
+        </span>
+      </button>
+    </div>
+  </section>
 
   <!-- ============================ 1. 헤일리룸 ============================ -->
   <section class="room" id="room-hailey" data-room="hailey" role="tabpanel" aria-label="헤일리룸">
@@ -883,7 +1006,10 @@
 
 <!-- bottom room nav -->
 <nav class="nav" aria-label="공간 이동">
-  <button class="on" data-room="hailey" type="button" aria-label="헤일리룸">
+  <button class="on" data-room="overview" type="button" aria-label="전체 보기">
+    <span class="ni">🏠</span>전체
+  </button>
+  <button data-room="hailey" type="button" aria-label="헤일리룸">
     <span class="ni">🧸</span>헤일리룸
   </button>
   <button data-room="living" type="button" aria-label="거실">
@@ -912,13 +1038,33 @@
     todayEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAYS[now.getDay()] + '요일 · 서울';
   }
 
+  /* ---------------- CGV 취소 마감 D-day ---------------- */
+  var deadline = new Date(2026, 11, 4, 23, 59, 0);
+  var day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var dl0 = new Date(2026, 11, 4);
+  var dLeft = Math.round((dl0 - day0) / 86400000);
+  function ddayLabel(){
+    if (now > deadline) return '마감 지남';
+    if (dLeft > 0) return '마감 D-' + dLeft;
+    return '오늘 마감';
+  }
+
   /* ---------------- room switching ---------------- */
-  var ORDER = ['hailey', 'living', 'study', 'work'];
+  var ORDER = ['overview', 'hailey', 'living', 'study', 'work'];
   var RKEY = 'okeri_room_v1';
   var rooms = $$('.room');
   var tabs = $$('.roomtabs .rt');
   var navBtns = $$('.nav button');
+  var ovcards = $$('.ovcard');
+  var noteStats = { hailey: 0, living: 0, study: 0, work: 0 };
   var current = null;
+
+  /* 전체 보기 카드 그림은 각 방 상세의 히어로 이미지를 그대로 써요 (용량 절약) */
+  ovcards.forEach(function(card){
+    var heroImg = $('#room-' + card.getAttribute('data-room') + ' .hero img');
+    var thumb = $('.ovthumb img', card);
+    if (heroImg && thumb) thumb.src = heroImg.getAttribute('src');
+  });
 
   function revealIn(room){
     var items = $$('.reveal', room);
@@ -931,7 +1077,7 @@
   }
 
   function show(id, opts){
-    if (ORDER.indexOf(id) < 0) id = 'hailey';
+    if (ORDER.indexOf(id) < 0) id = 'overview';
     if (id === current) return;
     current = id;
 
@@ -957,7 +1103,7 @@
     }
   }
 
-  var startRoom = 'hailey';
+  var startRoom = 'overview';
   try {
     var savedRoom = localStorage.getItem(RKEY);
     if (savedRoom && ORDER.indexOf(savedRoom) >= 0) startRoom = savedRoom;
@@ -965,7 +1111,7 @@
   show(startRoom, { keepScroll: true });
   window.scrollTo(0, 0);
 
-  tabs.concat(navBtns).forEach(function(b){
+  tabs.concat(navBtns, ovcards).forEach(function(b){
     b.addEventListener('click', function(){ show(b.getAttribute('data-room')); });
   });
 
@@ -1032,6 +1178,47 @@
     var m = Math.floor(s / 60), ss = s % 60;
     return (m < 10 ? '0' : '') + m + ':' + (ss < 10 ? '0' : '') + ss;
   }
+  function setText(id, txt){
+    var el = document.getElementById(id);
+    if (el && el.textContent !== txt) el.textContent = txt;
+  }
+  function timerText(){
+    var ms = remaining();
+    if (timer.running) return fmt(ms);
+    if (ms <= 0) return '완료';
+    if (ms < DUR) return fmt(ms);
+    return '25:00';
+  }
+  /* 전체 보기 카드의 상태 글자를 현재 값으로 맞춤 */
+  function syncOverview(){
+    var t = timerText();
+    setText('ovHailey2', '메모 ' + noteStats.hailey + '개 · ' + ddayLabel());
+    setText('ovLiving2', '메모 ' + noteStats.living + '개 · 공기 좋음');
+    setText('ovStudy1', '일정 4개 · 타이머 ' + t);
+    setText('ovStudy2', '메모 ' + noteStats.study + '개 · 다음 화 12:00');
+    setText('ovWork1', '연결 대기 · 메모 ' + noteStats.work + '개');
+    setText('ovWork2', '업무 타이머 ' + t);
+
+    var done = !timer.running && remaining() <= 0;
+    ['ovStudy1', 'ovWork2'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle('run', timer.running);
+      el.classList.toggle('done', done);
+    });
+    ovcards.forEach(function(card){
+      var room = card.getAttribute('data-room');
+      if (room !== 'study' && room !== 'work') return;
+      var badge = $('.ovtimer', card);
+      if (!badge) return;
+      badge.hidden = !timer.running;
+      if (timer.running) {
+        var bt = $('.ovtimer-t', badge);
+        if (bt && bt.textContent !== t) bt.textContent = t;
+      }
+      card.classList.toggle('focusing', timer.running);
+    });
+  }
   function paint(){
     var ms = remaining();
     var done = !timer.running && ms <= 0;
@@ -1060,6 +1247,7 @@
         m.start.setAttribute('aria-pressed', 'false');
       }
     });
+    syncOverview();
   }
   function persist(){
     try {
@@ -1103,6 +1291,7 @@
       if (m.time.textContent !== label) m.time.textContent = label;
       m.arc.style.strokeDashoffset = frac;
     });
+    syncOverview();
     ticker = setTimeout(loop, 250);
   }
   function toggle(){
@@ -1182,6 +1371,8 @@
       var openCount = notes.filter(function(n){ return !n.done; }).length;
       countEl.textContent = notes.length ? (notes.length + '개 · ' + openCount + '개 남음') : '0';
       emptyEl.classList.toggle('hide', notes.length > 0);
+      noteStats[card.getAttribute('data-notes')] = notes.length;
+      if (typeof syncOverview === 'function') syncOverview();
     }
     form.addEventListener('submit', function(e){
       e.preventDefault();
@@ -1199,20 +1390,17 @@
   /* ---------------- CGV 취소 마감 D-day ---------------- */
   var ddayEl = document.getElementById('dday');
   var ddayChip = document.getElementById('ddayChip');
-  var deadline = new Date(2026, 11, 4, 23, 59, 0);
-  var day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  var dl0 = new Date(2026, 11, 4);
-  var d = Math.round((dl0 - day0) / 86400000);
   if (ddayEl) {
-    if (d > 0) ddayEl.textContent = 'D-' + d;
-    else if (d === 0) ddayEl.textContent = '오늘 마감';
+    if (dLeft > 0) ddayEl.textContent = 'D-' + dLeft;
+    else if (dLeft === 0) ddayEl.textContent = '오늘 마감';
     else ddayEl.textContent = '마감됨';
   }
   if (ddayChip) {
     if (now > deadline) ddayChip.textContent = '온라인 취소 마감 지남';
-    else if (d > 0) ddayChip.textContent = '온라인 취소 마감 D-' + d;
+    else if (dLeft > 0) ddayChip.textContent = '온라인 취소 마감 D-' + dLeft;
     else ddayChip.textContent = '오늘 23:59 취소 마감';
   }
+  syncOverview();
 })();
 </script>
 </body>
