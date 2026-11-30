@@ -482,93 +482,197 @@
     .js .reveal{opacity:1;transform:none}
     *{animation:none!important;transition:none!important}
   }
+
+  /* ============================================================
+     본부 지도 (overview)
+     ============================================================ */
+  .app{padding-left:14px;padding-right:14px}
+  .hq{display:flex;flex-direction:column;gap:13px;padding-top:calc(12px + env(safe-area-inset-top))}
+
+  .hq-summary{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:24px;padding:17px 17px 16px;box-shadow:var(--shadow);
+  }
+  .hq-eyebrow{
+    margin:0;display:flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:800;letter-spacing:-.03em;color:#8C7454;
+  }
+  .hq-title{
+    margin:10px 0 0;font-size:20px;line-height:1.34;font-weight:800;
+    letter-spacing:-.055em;color:#3A332C;word-break:keep-all;
+  }
+  .hq-title b{font-weight:800;color:#6F5C44}
+  .hq-desc{
+    margin:8px 0 0;font-size:13px;line-height:1.58;font-weight:600;
+    letter-spacing:-.025em;color:#8E8377;word-break:keep-all;
+  }
+  .hq-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .hq-pill{
+    -webkit-appearance:none;appearance:none;font-family:inherit;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:7px 11px;border-radius:999px;
+    background:#FCF8F1;border:1px solid #F1E7D8;
+    font-size:11px;font-weight:800;letter-spacing:-.025em;color:#7F7162;
+    white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .hq-pill.green{background:#EDF9EF;border-color:#DCEFDF;color:#3F8150}
+  .hq-pill.lilac{background:#F7F0FD;border-color:#EADCFA;color:var(--lilac-ink);cursor:pointer;transition:transform .12s}
+  .hq-pill.lilac:active{transform:scale(.97)}
+  .hq-pill .live-dot{width:6px;height:6px;flex:0 0 auto}
+
+  .hq-mapcard{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:26px;padding:7px 7px 5px;box-shadow:var(--shadow-lg);
+  }
+  .hq-map{position:relative;border-radius:20px;overflow:hidden;background:#2F241B;line-height:0}
+  .hq-map>img{display:block;width:100%;height:auto}
+  .mb{
+    position:absolute;transform:translate(-50%,-50%);
+    -webkit-appearance:none;appearance:none;font-family:inherit;line-height:1.2;
+    display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+    padding:6px 10px;border-radius:999px;
+    background:rgba(255,252,246,.93);
+    border:1px solid rgba(255,255,255,.92);
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+    box-shadow:0 4px 12px rgba(24,14,6,.4);
+    font-size:10.5px;font-weight:800;letter-spacing:-.035em;color:#463A2E;white-space:nowrap;
+    transition:transform .12s ease,background .2s;
+  }
+  .mb:active{transform:translate(-50%,-50%) scale(.93);background:#fff}
+  .mb.center{background:rgba(254,250,255,.95);color:#7C54A8;border-color:rgba(243,231,255,.95)}
+  .mb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .mb-hailey{left:23%;top:33%}
+  .mb-work{left:77%;top:31.5%}
+  .mb-living{left:24%;top:57.5%}
+  .mb-study{left:74.5%;top:55.5%}
+  .mb-desk{left:50%;top:37.5%}
+
+  .hq-hint{
+    margin:0;padding:11px 6px 9px;text-align:center;line-height:1.45;
+    font-size:11px;font-weight:750;letter-spacing:-.03em;color:#96897B;word-break:keep-all;
+  }
+  .hq-quick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 4px 9px}
+  .qb{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;gap:4px;
+    padding:8px 11px;border-radius:999px;
+    background:#FBF6ED;border:1px solid #EFE4D3;
+    font-size:11px;font-weight:800;letter-spacing:-.035em;color:#7E7060;
+    transition:transform .12s,background .2s;
+  }
+  .qb:active{transform:scale(.96);background:#F6EEE1}
+  .qb.center{background:#F7F0FD;border-color:#EADCFA;color:var(--lilac-ink)}
+
+  /* ---------- room: back bar ---------- */
+  .room-top{display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 2px 4px}
+  .backbtn{
+    -webkit-appearance:none;appearance:none;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
+    padding:8px 12px;border-radius:999px;
+    background:var(--card);border:1px solid var(--line2);
+    font-size:11.5px;font-weight:800;letter-spacing:-.025em;color:#8B7F72;
+    box-shadow:var(--shadow);
+  }
+  .backbtn:active{transform:scale(.97);background:#FDF9F1}
+  .room-top .rt-name{
+    margin-left:auto;display:inline-flex;align-items:center;gap:5px;
+    font-size:11px;font-weight:800;letter-spacing:-.02em;color:#A99C8C;
+  }
+  .room-top .rt-name .live-dot{width:6px;height:6px}
+
+  /* ---------- 지휘 데스크 브리핑 (bottom sheet) ---------- */
+  .sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+  .sheet[hidden]{display:none}
+  .sheet-bg{position:absolute;inset:0;background:rgba(46,32,20,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:fadeIn .2s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .sheet-card{
+    position:relative;width:min(430px,100%);max-height:86vh;overflow:auto;
+    background:var(--card);border:1px solid var(--line);border-bottom:0;
+    border-radius:26px 26px 0 0;
+    padding:10px 15px calc(14px + env(safe-area-inset-bottom));
+    box-shadow:0 -18px 40px rgba(60,40,20,.26);
+    animation:sheetUp .28s cubic-bezier(.2,.9,.3,1);
+  }
+  @keyframes sheetUp{from{transform:translateY(20%);opacity:.5}to{transform:none;opacity:1}}
+  .sheet-grab{width:38px;height:4px;border-radius:999px;background:#E7DBC9;margin:2px auto 12px}
+  .sheet-head{display:flex;align-items:center;gap:10px}
+  .sheet-head h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.04em}
+  .sheet-head p{margin:2px 0 0;font-size:11px;font-weight:650;color:var(--muted);letter-spacing:-.02em}
+  .sheet-x{
+    margin-left:auto;flex:0 0 auto;width:32px;height:32px;border-radius:50%;
+    border:1px solid var(--line2);background:#FBF6EE;color:#A2937F;
+    font-family:inherit;font-size:14px;line-height:1;cursor:pointer;display:grid;place-items:center;
+  }
+  .sheet-list{display:flex;flex-direction:column;margin-top:6px}
+  .srow{
+    display:flex;align-items:center;gap:11px;width:100%;
+    padding:12px 2px;border:0;border-bottom:1px dashed var(--line);
+    background:none;font-family:inherit;text-align:left;cursor:pointer;
+  }
+  .srow:last-of-type{border-bottom:0}
+  .srow:active{background:#FBF6EE}
+  .srow .se{
+    width:36px;height:36px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;
+    font-size:17px;background:#FBF4EA;border:1px solid #F2E7D7;
+  }
+  .srow .sb{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .srow .sb b{font-size:12.5px;font-weight:800;letter-spacing:-.03em}
+  .srow .sb span{font-size:11px;font-weight:650;color:var(--muted);line-height:1.5;word-break:keep-all}
+  .srow .sb span em{font-style:normal;font-weight:800;color:#8B7C6B}
+  .srow .sa{flex:0 0 auto;color:#C9BBA8;font-size:15px;line-height:1}
+  .sheet-foot{margin:8px 0 2px;font-size:10.5px;font-weight:650;color:#B3A798;text-align:center;letter-spacing:-.02em}
+  body.sheet-open{overflow:hidden}
 </style>
 </head>
 <body>
 <div class="app">
 
-  <div class="headerwrap">
-    <header class="topbar">
-      <div class="logo">ㅇ</div>
-      <div class="brandtxt">
-        <strong>오케리바리 비서실</strong>
-        <span id="todayLine">오늘 · 서울</span>
-      </div>
-    </header>
-
-    <nav class="roomtabs" role="tablist" aria-label="공간 전환">
-      <button class="rt on" role="tab" type="button" data-room="overview" aria-selected="true" aria-controls="room-overview"><span class="rt-emoji">🏠</span>전체</button>
-      <button class="rt" role="tab" type="button" data-room="hailey" aria-selected="false" aria-controls="room-hailey"><span class="rt-emoji">🧸</span>헤일리룸</button>
-      <button class="rt" role="tab" type="button" data-room="living" aria-selected="false" aria-controls="room-living"><span class="rt-emoji">🛋️</span>거실</button>
-      <button class="rt" role="tab" type="button" data-room="study" aria-selected="false" aria-controls="room-study"><span class="rt-emoji">📚</span>집무실</button>
-      <button class="rt" role="tab" type="button" data-room="work" aria-selected="false" aria-controls="room-work"><span class="rt-emoji">💼</span>사무실</button>
-    </nav>
-  </div>
-
   <main id="rooms">
 
-  <!-- ============================ 0. 전체 보기 ============================ -->
-  <section class="room" id="room-overview" data-room="overview" role="tabpanel" aria-label="전체 보기">
-    <div class="ov-head">
-      <div>
-        <h2>네 공간 한눈에</h2>
-        <p>카드를 누르면 그 방으로 들어가요</p>
-      </div>
-      <span class="ov-live"><span class="live-dot"></span>실시간</span>
-    </div>
+  <!-- ============================ 0. 본부 지도 ============================ -->
+  <section class="room" id="room-overview" data-room="overview" role="tabpanel" aria-label="본부 지도">
+    <div class="hq">
 
-    <div class="ov-grid">
-      <button class="ovcard reveal" type="button" data-room="hailey" aria-label="헤일리룸 자세히 보기">
-        <span class="ovthumb">
-          <img data-img="hailey" alt="" width="700" height="637">
-          <span class="ovbadge"><span class="live-dot"></span>감시 중</span>
-        </span>
-        <span class="ovbody">
-          <span class="ovname"><i aria-hidden="true">🧸</i>헤일리룸</span>
-          <span class="ovline">취소표 감시 중 · 이번 주 3개</span>
-          <span class="ovline sub" id="ovHailey2">메모 0개 · 마감 D-4</span>
-        </span>
-      </button>
+      <section class="hq-summary reveal">
+        <p class="hq-eyebrow"><span aria-hidden="true">🟣</span> 오케리바리 비서실 본부</p>
+        <h1 class="hq-title">지현님, 4개 공간이 대기 중이에요</h1>
+        <p class="hq-desc">지도 위 공간 배지를 눌러 보세요. 공간별 최신 진행 상황과 다음 할 일이 바로 열립니다.</p>
+        <div class="hq-pills">
+          <span class="hq-pill" id="hqDate">🌤️ 11월 30일 월요일</span>
+          <span class="hq-pill green"><span class="live-dot"></span>4개 공간 가동 중</span>
+          <span class="hq-pill" id="hqDeadline">⏰ 이번 주 마감 1건</span>
+          <button class="hq-pill lilac" type="button" data-goto="desk">🟣 오케리바리 대기 중</button>
+        </div>
+      </section>
 
-      <button class="ovcard reveal" type="button" data-room="living" aria-label="거실 자세히 보기">
-        <span class="ovthumb">
-          <img data-img="living" alt="" width="700" height="637">
-        </span>
-        <span class="ovbody">
-          <span class="ovname"><i aria-hidden="true">🛋️</i>거실</span>
-          <span class="ovline">서울 5° → 15° · 생신 20년 치</span>
-          <span class="ovline sub" id="ovLiving2">메모 0개 · 공기 좋음</span>
-        </span>
-      </button>
+      <section class="hq-mapcard reveal">
+        <div class="hq-map">
+          <img src="assets/okeri-hq-map.jpg" width="1254" height="1254" loading="eager" alt="오케리바리 본부 지도 — 정중앙 지휘 데스크에 라일락색 ㅇ 캐릭터가 앉아 있고, 왼쪽 위 헤일리룸, 오른쪽 위 사무실, 왼쪽 아래 거실, 오른쪽 아래 집무실이 펼쳐진 따뜻한 우드톤 아이소메트릭 팔각형 방">
+          <button class="mb mb-desk center" type="button" data-goto="desk" aria-label="지휘 데스크 브리핑 열기">🟣 지휘 데스크</button>
+          <button class="mb mb-hailey" type="button" data-goto="hailey" aria-label="헤일리룸 열기">🧸 헤일리룸</button>
+          <button class="mb mb-work" type="button" data-goto="work" aria-label="사무실 열기">💼 사무실</button>
+          <button class="mb mb-living" type="button" data-goto="living" aria-label="거실 열기">🛋️ 거실</button>
+          <button class="mb mb-study" type="button" data-goto="study" aria-label="집무실 열기">🗂️ 집무실</button>
+        </div>
+        <p class="hq-hint">💡 지도 위 공간 배지를 탭하면 오늘 기준 진행 현황이 열려요</p>
+        <div class="hq-quick">
+          <button class="qb" type="button" data-goto="hailey">🧸 헤일리룸</button>
+          <button class="qb" type="button" data-goto="living">🛋️ 거실</button>
+          <button class="qb" type="button" data-goto="study">🗂️ 집무실</button>
+          <button class="qb" type="button" data-goto="work">💼 사무실</button>
+          <button class="qb center" type="button" data-goto="desk">🟣 지휘 데스크</button>
+        </div>
+      </section>
 
-      <button class="ovcard reveal" type="button" data-room="study" aria-label="집무실 자세히 보기">
-        <span class="ovthumb">
-          <img data-img="study" alt="" width="700" height="636">
-          <span class="ovtimer" hidden><span class="live-dot"></span><span class="ovtimer-t">25:00</span></span>
-        </span>
-        <span class="ovbody">
-          <span class="ovname"><i aria-hidden="true">📚</i>집무실</span>
-          <span class="ovline" id="ovStudy1">일정 4개 · 타이머 25:00</span>
-          <span class="ovline sub" id="ovStudy2">메모 0개 · 다음 화 12:00</span>
-        </span>
-      </button>
-
-      <button class="ovcard reveal" type="button" data-room="work" aria-label="사무실 자세히 보기">
-        <span class="ovthumb">
-          <img data-img="work" alt="" width="700" height="636">
-          <span class="ovtimer" hidden><span class="live-dot"></span><span class="ovtimer-t">25:00</span></span>
-        </span>
-        <span class="ovbody">
-          <span class="ovname"><i aria-hidden="true">💼</i>사무실</span>
-          <span class="ovline" id="ovWork1">연결 대기 · 메모 0개</span>
-          <span class="ovline sub" id="ovWork2">업무 타이머 25:00</span>
-        </span>
-      </button>
     </div>
   </section>
 
   <!-- ============================ 1. 헤일리룸 ============================ -->
   <section class="room" id="room-hailey" data-room="hailey" role="tabpanel" aria-label="헤일리룸">
+    <div class="room-top">
+      <button class="backbtn" type="button" data-room="overview" aria-label="본부 지도로 돌아가기">← 본부 지도</button>
+      <span class="rt-name"><span class="live-dot"></span>헤일리룸</span>
+    </div>
     <section class="greet">
       <div class="face" aria-hidden="true"><i></i></div>
       <div class="bubble">
@@ -679,6 +783,10 @@
 
   <!-- ============================ 2. 거실 ============================ -->
   <section class="room" id="room-living" data-room="living" role="tabpanel" aria-label="거실" hidden>
+    <div class="room-top">
+      <button class="backbtn" type="button" data-room="overview" aria-label="본부 지도로 돌아가기">← 본부 지도</button>
+      <span class="rt-name"><span class="live-dot"></span>거실</span>
+    </div>
     <section class="greet">
       <div class="face" aria-hidden="true"><i></i></div>
       <div class="bubble">
@@ -788,6 +896,10 @@
 
   <!-- ============================ 3. 집무실 ============================ -->
   <section class="room" id="room-study" data-room="study" role="tabpanel" aria-label="집무실" hidden>
+    <div class="room-top">
+      <button class="backbtn" type="button" data-room="overview" aria-label="본부 지도로 돌아가기">← 본부 지도</button>
+      <span class="rt-name"><span class="live-dot"></span>집무실</span>
+    </div>
     <section class="greet">
       <div class="face" aria-hidden="true"><i></i></div>
       <div class="bubble">
@@ -911,6 +1023,10 @@
 
   <!-- ============================ 4. 사무실 ============================ -->
   <section class="room" id="room-work" data-room="work" role="tabpanel" aria-label="사무실" hidden>
+    <div class="room-top">
+      <button class="backbtn" type="button" data-room="overview" aria-label="본부 지도로 돌아가기">← 본부 지도</button>
+      <span class="rt-name"><span class="live-dot"></span>사무실</span>
+    </div>
     <section class="greet">
       <div class="face" aria-hidden="true"><i></i></div>
       <div class="bubble">
@@ -1016,8 +1132,8 @@
 
 <!-- bottom room nav -->
 <nav class="nav" aria-label="공간 이동">
-  <button class="on" data-room="overview" type="button" aria-label="전체 보기">
-    <span class="ni">🏠</span>전체
+  <button class="on" data-room="overview" type="button" aria-label="본부 지도">
+    <span class="ni">🗺️</span>지도
   </button>
   <button data-room="hailey" type="button" aria-label="헤일리룸">
     <span class="ni">🧸</span>헤일리룸
@@ -1026,12 +1142,51 @@
     <span class="ni">🛋️</span>거실
   </button>
   <button data-room="study" type="button" aria-label="집무실">
-    <span class="ni">📚</span>집무실
+    <span class="ni">🗂️</span>집무실
   </button>
   <button data-room="work" type="button" aria-label="사무실">
     <span class="ni">💼</span>사무실
   </button>
 </nav>
+
+<!-- 지휘 데스크 브리핑 -->
+<div class="sheet" id="deskSheet" hidden>
+  <div class="sheet-bg" data-close="1"></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="deskSheetTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="emoji lilac" aria-hidden="true">🟣</div>
+      <div style="min-width:0">
+        <h2 id="deskSheetTitle">지휘 데스크 브리핑</h2>
+        <p id="deskSheetSub">오늘 · 네 공간 한 번에</p>
+      </div>
+      <button class="sheet-x" type="button" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-list">
+      <button class="srow" type="button" data-goto="hailey">
+        <span class="se" aria-hidden="true">🧸</span>
+        <span class="sb"><b>헤일리룸</b><span>아기상어 취소표 30분마다 확인 중 · <em>다음</em> 12/4(금) 23:59 온라인 취소 마감</span></span>
+        <span class="sa" aria-hidden="true">›</span>
+      </button>
+      <button class="srow" type="button" data-goto="living">
+        <span class="se" aria-hidden="true">🛋️</span>
+        <span class="sb"><b>거실</b><span>서울 맑음 5°→15° · <em>다음</em> 아빠 생신 12/23, 시아버님 생신 2027.11.15</span></span>
+        <span class="sa" aria-hidden="true">›</span>
+      </button>
+      <button class="srow" type="button" data-goto="study">
+        <span class="se" aria-hidden="true">🗂️</span>
+        <span class="sb"><b>집무실</b><span>이번 주 개인 일정 4개 · <em>다음</em> 12/1(화) 12:00 남희님</span></span>
+        <span class="sa" aria-hidden="true">›</span>
+      </button>
+      <button class="srow" type="button" data-goto="work">
+        <span class="se" aria-hidden="true">💼</span>
+        <span class="sb"><b>사무실</b><span>회사 앱 연결 전 · <em>다음</em> 앱을 연결하면 메일·회의를 자동으로 모아 드려요</span></span>
+        <span class="sa" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="sheet-foot">배지를 누르면 그 공간으로 바로 이동해요</p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1044,15 +1199,25 @@
   var DAYS = ['일','월','화','수','목','금','토'];
   var now = new Date();
   var todayEl = $('#todayLine');
+  var dateLabel = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAYS[now.getDay()] + '요일';
   if (todayEl) {
-    todayEl.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + DAYS[now.getDay()] + '요일 · 서울';
+    todayEl.textContent = dateLabel + ' · 서울';
   }
+  var hqDate = $('#hqDate');
+  if (hqDate) hqDate.textContent = '🌤️ ' + dateLabel;
+  var hqSub = $('#deskSheetSub');
+  if (hqSub) hqSub.textContent = dateLabel + ' · 네 공간 한 번에';
 
   /* ---------------- CGV 취소 마감 D-day ---------------- */
   var deadline = new Date(2026, 11, 4, 23, 59, 0);
   var day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   var dl0 = new Date(2026, 11, 4);
   var dLeft = Math.round((dl0 - day0) / 86400000);
+  var hqDeadline = $('#hqDeadline');
+  if (hqDeadline) {
+    var weekLeft = (!(now > deadline) && dLeft >= 0 && dLeft <= 6) ? 1 : 0;
+    hqDeadline.textContent = '⏰ 이번 주 마감 ' + weekLeft + '건';
+  }
   function ddayLabel(){
     if (now > deadline) return '마감 지남';
     if (dLeft > 0) return '마감 D-' + dLeft;
@@ -1061,7 +1226,7 @@
 
   /* ---------------- room switching ---------------- */
   var ORDER = ['overview', 'hailey', 'living', 'study', 'work'];
-  var RKEY = 'okeri_room_v1';
+  var RKEY = 'okeri_room_v2';
   var rooms = $$('.room');
   var tabs = $$('.roomtabs .rt');
   var navBtns = $$('.nav button');
@@ -1121,7 +1286,7 @@
   show(startRoom, { keepScroll: true });
   window.scrollTo(0, 0);
 
-  tabs.concat(navBtns, ovcards).forEach(function(b){
+  tabs.concat(navBtns, ovcards, $$('.backbtn')).forEach(function(b){
     b.addEventListener('click', function(){ show(b.getAttribute('data-room')); });
   });
 
@@ -1411,6 +1576,32 @@
     else ddayChip.textContent = '오늘 23:59 취소 마감';
   }
   syncOverview();
+
+  /* ---------------- 지휘 데스크 브리핑 시트 ---------------- */
+  var sheet = document.getElementById('deskSheet');
+  function openSheet(){
+    if (!sheet || !sheet.hidden) return;
+    sheet.hidden = false;
+    document.body.classList.add('sheet-open');
+  }
+  function closeSheet(){
+    if (!sheet || sheet.hidden) return;
+    sheet.hidden = true;
+    document.body.classList.remove('sheet-open');
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target && e.target.closest ? e.target.closest('[data-goto]') : null;
+    if (t) {
+      var g = t.getAttribute('data-goto');
+      if (g === 'desk') { openSheet(); }
+      else { closeSheet(); show(g); }
+      return;
+    }
+    if (e.target && e.target.closest && e.target.closest('[data-close]')) closeSheet();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.key === 'Esc') closeSheet();
+  });
 })();
 </script>
 </body>
