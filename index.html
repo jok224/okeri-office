@@ -124,6 +124,7 @@
     box-shadow:var(--shadow);transition:transform .14s ease, box-shadow .2s ease;
   }
   .ovcard:active{transform:scale(.975)}
+  .ovcard.focusing{border-color:#EBDCF9;box-shadow:0 10px 26px rgba(160,120,205,.14)}
   .ovcard:focus-visible{outline:2px solid var(--lilac-deep);outline-offset:2px}
   .ovthumb{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#F4EADA}
   .ovthumb img{display:block;width:100%;height:100%;object-fit:cover}
@@ -159,6 +160,15 @@
     .ovname{font-size:12px}
     .ovline{font-size:10px}
     .ovline.sub{font-size:9.4px}
+  }
+  /* 짧은 화면에서는 그림을 조금 납작하게 해서 2×2가 한 화면에 들어오게 */
+  @media (max-width:362px),(max-height:700px){
+    .ovthumb{aspect-ratio:4/3}
+  }
+  @media (max-width:340px){
+    .ov-head{margin-bottom:9px}
+    .ovbody{padding:7px 8px 9px}
+    .ovthumb{aspect-ratio:1.45}
   }
 
   /* ---------- greeting ---------- */
@@ -510,7 +520,7 @@
     <div class="ov-grid">
       <button class="ovcard reveal" type="button" data-room="hailey" aria-label="헤일리룸 자세히 보기">
         <span class="ovthumb">
-          <img data-img="hailey" alt="" width="700" height="636">
+          <img data-img="hailey" alt="" width="700" height="637">
           <span class="ovbadge"><span class="live-dot"></span>감시 중</span>
         </span>
         <span class="ovbody">
@@ -522,7 +532,7 @@
 
       <button class="ovcard reveal" type="button" data-room="living" aria-label="거실 자세히 보기">
         <span class="ovthumb">
-          <img data-img="living" alt="" width="700" height="636">
+          <img data-img="living" alt="" width="700" height="637">
         </span>
         <span class="ovbody">
           <span class="ovname"><i aria-hidden="true">🛋️</i>거실</span>
