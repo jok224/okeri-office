@@ -234,6 +234,8 @@
   .pill .dot.g{background:#7EC98C;animation:pulse 2.4s infinite}
   .pill b{font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pill span.sub{font-size:10.5px;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pill.wide{grid-column:1/-1}
+  .pill.wide span.sub{white-space:normal;line-height:1.45}
 
   /* ---------- section ---------- */
   .sec{margin-top:26px}
@@ -677,7 +679,7 @@
       <div class="face" aria-hidden="true"><i></i></div>
       <div class="bubble">
         <p>헤일리 관련 일은 제가 다 볼게요!</p>
-        <small>아기상어 자리는 30분마다 확인하고, 이번 주 수업도 정리해 뒀어요.</small>
+        <small>아기상어 자리는 30분마다 확인하고, 베이비시터 주급도 매주 챙겨 드려요.</small>
       </div>
     </section>
 
@@ -702,12 +704,17 @@
         <b id="dday">D-4</b>
         <span class="sub">12/4 23:59</span>
       </div>
+      <div class="pill wide">
+        <div class="p-top"><i class="dot g"></i>주급 알림</div>
+        <b>다음 12/31(목) 19:00 · 228,000원 예정</b>
+        <span class="sub">신정(1/1) 제외 4일 · 이번 주 12/21~12/25 228,000원 안내 완료</span>
+      </div>
     </div>
 
     <section class="sec">
       <div class="sec-head">
         <h2>챙기고 있는 일</h2>
-        <span class="count">1</span>
+        <span class="count">2</span>
       </div>
 
       <article class="card task hot reveal">
@@ -728,6 +735,28 @@
           <span class="chip live"><span class="live-dot"></span>감시 중 · 30분마다</span>
           <span class="chip warn" id="ddayChip">마감 D-4</span>
           <span class="chip ghostl">4관 · 아기상어</span>
+        </div>
+      </article>
+
+      <article class="card task reveal" style="margin-top:11px">
+        <div class="task-top">
+          <div class="emoji sun">👶</div>
+          <div style="flex:1;min-width:0">
+            <h3>베이비시터 주급 계산 및 알림</h3>
+            <p class="sub">매주 자동 알림 중 · 다음 12/31(목) 19:00</p>
+          </div>
+        </div>
+        <div class="task-body">
+          <div class="row"><span class="k">근무</span><span class="v">월~금 <b>하루 3시간</b> · 시급 <b>19,000원</b> (일급 57,000원)</span></div>
+          <div class="row"><span class="k">공휴일</span><span class="v">대한민국 법정공휴일은 모두 제외하고 근무일만 계산</span></div>
+          <div class="row"><span class="k">알림</span><span class="v">평소 <b>금요일 18:00</b> · 금요일이 공휴일이면 <b>목요일 19:00</b></span></div>
+          <div class="row"><span class="k">이번 주</span><span class="v">12/21~12/25 · 크리스마스 제외 4일 → <b>228,000원</b></span></div>
+          <div class="row"><span class="k">다음 주</span><span class="v">12/28~1/1 · 신정 제외 4일 → <b>228,000원</b> 예정</span></div>
+        </div>
+        <div class="task-foot">
+          <span class="chip live"><span class="live-dot"></span>매주 자동 알림 중</span>
+          <span class="chip ok">2026-12-21 시작</span>
+          <span class="chip ghostl">공휴일 제외</span>
         </div>
       </article>
     </section>
@@ -1165,7 +1194,7 @@
     <div class="sheet-list">
       <button class="srow" type="button" data-goto="hailey">
         <span class="se" aria-hidden="true">🧸</span>
-        <span class="sb"><b>헤일리룸</b><span>아기상어 취소표 30분마다 확인 중 · <em>다음</em> 12/4(금) 23:59 온라인 취소 마감</span></span>
+        <span class="sb"><b>헤일리룸</b><span>아기상어 취소표 30분마다 확인 중 · 베이비시터 주급 매주 알림 중 · <em>다음</em> 12/31(목) 19:00 주급 알림</span></span>
         <span class="sa" aria-hidden="true">›</span>
       </button>
       <button class="srow" type="button" data-goto="living">
