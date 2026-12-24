@@ -236,6 +236,8 @@
   .pill span.sub{font-size:10.5px;color:var(--muted);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .pill.wide{grid-column:1/-1}
   .pill.wide span.sub{white-space:normal;line-height:1.45}
+  .pills.pay .pill b{white-space:normal;line-height:1.34;font-size:12.5px;word-break:keep-all}
+  .pills.pay .pill span.sub{white-space:normal;line-height:1.42;word-break:keep-all}
 
   /* ---------- section ---------- */
   .sec{margin-top:26px}
@@ -679,7 +681,7 @@
       <div class="face" aria-hidden="true"><i></i></div>
       <div class="bubble">
         <p>헤일리 관련 일은 제가 다 볼게요!</p>
-        <small>아기상어 자리는 30분마다 확인하고, 베이비시터 주급도 매주 챙겨 드려요.</small>
+        <small>베이비시터 주급 계산과 공휴일 알림을 매주 챙겨 드려요.</small>
       </div>
     </section>
 
@@ -688,57 +690,31 @@
       <figcaption class="hero-tag"><span class="live-dot"></span>오케리바리 · 헤일리룸</figcaption>
     </figure>
 
-    <div class="pills reveal">
+    <div class="pills reveal pay">
       <div class="pill">
-        <div class="p-top"><i class="dot g"></i>감시 중</div>
-        <b>CGV 취소표</b>
-        <span class="sub">30분마다 확인</span>
-      </div>
-      <div class="pill">
-        <div class="p-top"><i class="dot"></i>이번 주</div>
-        <b>아기 일정 3개</b>
-        <span class="sub">애플 캘린더</span>
-      </div>
-      <div class="pill">
-        <div class="p-top"><i class="dot"></i>취소 마감</div>
-        <b id="dday">D-4</b>
-        <span class="sub">12/4 23:59</span>
-      </div>
-      <div class="pill wide">
         <div class="p-top"><i class="dot g"></i>주급 알림</div>
-        <b>다음 12/31(목) 19:00 · 228,000원 예정</b>
-        <span class="sub">신정(1/1) 제외 4일 · 이번 주 12/21~12/25 228,000원 안내 완료</span>
+        <b>다음 12/31(목) 19:00</b>
+        <span class="sub">228,000원 예정 · 신정(1/1) 제외 4일</span>
+      </div>
+      <div class="pill">
+        <div class="p-top"><i class="dot"></i>근무 조건</div>
+        <b>월~금 하루 3시간</b>
+        <span class="sub">시급 19,000원 · 공휴일 제외</span>
+      </div>
+      <div class="pill">
+        <div class="p-top"><i class="dot g"></i>이번 주</div>
+        <b>12/21~12/25 4일</b>
+        <span class="sub">228,000원 안내 완료</span>
       </div>
     </div>
 
     <section class="sec">
       <div class="sec-head">
         <h2>챙기고 있는 일</h2>
-        <span class="count">2</span>
+        <span class="count">1</span>
       </div>
 
-      <article class="card task hot reveal">
-        <div class="task-top">
-          <div class="emoji lilac">🎬</div>
-          <div style="flex:1;min-width:0">
-            <h3>CGV 왕십리 〈아기상어〉 무대인사</h3>
-            <p class="sub">12/5(토) 11:00 · 4관 · 무대인사</p>
-          </div>
-        </div>
-        <div class="task-body">
-          <div class="row"><span class="k">지금</span><span class="v">기존 <b>B19~B22</b> 4자리 보유 (기프티콘 4매)</span></div>
-          <div class="row"><span class="k">목표</span><span class="v"><b>중앙 C~J열 4연석</b> 우선, 3연석도 대기</span></div>
-          <div class="row"><span class="k">감시</span><span class="v">30분마다 취소표 확인 중</span></div>
-          <div class="row"><span class="k">마감</span><span class="v">온라인 취소 <b>12/4(금) 23:59</b>까지</span></div>
-        </div>
-        <div class="task-foot">
-          <span class="chip live"><span class="live-dot"></span>감시 중 · 30분마다</span>
-          <span class="chip warn" id="ddayChip">마감 D-4</span>
-          <span class="chip ghostl">4관 · 아기상어</span>
-        </div>
-      </article>
-
-      <article class="card task reveal" style="margin-top:11px">
+      <article class="card task reveal">
         <div class="task-top">
           <div class="emoji sun">👶</div>
           <div style="flex:1;min-width:0">
@@ -759,35 +735,6 @@
           <span class="chip ghostl">공휴일 제외</span>
         </div>
       </article>
-    </section>
-
-    <section class="sec">
-      <div class="sec-head">
-        <h2>아기 일정</h2>
-        <span class="count">3</span>
-        <span class="right">이번 주</span>
-      </div>
-      <div class="card week reveal">
-        <div class="day">
-          <div class="date"><b>12.1</b><span>화</span></div>
-          <div class="evs">
-            <div class="ev"><span class="time">16:20</span><span class="name">트니트니</span></div>
-          </div>
-        </div>
-        <div class="day">
-          <div class="date"><b>12.4</b><span>금</span></div>
-          <div class="evs">
-            <div class="ev"><span class="time">10:30</span><span class="name">얼집 참여수업</span></div>
-          </div>
-        </div>
-        <div class="day mark">
-          <div class="date"><b>12.5</b><span>토</span></div>
-          <div class="evs">
-            <div class="ev"><span class="time">11:00</span><span class="name">아기상어 무대인사 <em>· CGV 왕십리</em></span></div>
-            <div class="ev"><span class="chip ok">예매 완료 · B19~B22</span></div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="sec">
@@ -1194,7 +1141,7 @@
     <div class="sheet-list">
       <button class="srow" type="button" data-goto="hailey">
         <span class="se" aria-hidden="true">🧸</span>
-        <span class="sb"><b>헤일리룸</b><span>아기상어 취소표 30분마다 확인 중 · 베이비시터 주급 매주 알림 중 · <em>다음</em> 12/31(목) 19:00 주급 알림</span></span>
+        <span class="sb"><b>헤일리룸</b><span>베이비시터 주급 매주 알림 중 · <em>다음</em> 12/31(목) 19:00 주급 알림 (228,000원 예정)</span></span>
         <span class="sa" aria-hidden="true">›</span>
       </button>
       <button class="srow" type="button" data-goto="living">
